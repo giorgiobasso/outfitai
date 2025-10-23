@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Image from "next/image";
+import PillNav from '../components/pillnav';
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,6 +30,25 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <div className="self-center justify-self-center w-full flex justify-center">
+        <PillNav
+          logo="./globe.svg"
+          logoAlt="Company Logo"
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'About', href: '/about' },
+            { label: 'Services', href: '/services' },
+            { label: 'Contact', href: '/contact' }
+          ]}
+          activeHref="/"
+          className="custom-nav"
+          ease="power2.easeOut"
+          baseColor="#000000"
+          pillColor="#ffffff"
+          hoveredPillTextColor="#ffffff"
+          pillTextColor="#000000"
+        />
+      </div>
         {children}
       </body>
     </html>
